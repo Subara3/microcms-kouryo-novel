@@ -27,7 +27,7 @@ const list = scenes.contents.filter((s) => drafts || s.publishedAt);
 const out = {
   builtAt: new Date().toISOString(),
   drafts,
-  work: { title: work.title || '校了まで、あと一晩', synopsis: work.synopsis || '', colophon: work.colophon || '' },
+  work: { title: work.title || '校正ノベル', synopsis: work.synopsis || '', colophon: work.colophon || '' },
   characters: Object.fromEntries(chars.contents.map((c) => [c.id, { name: c.name, key: c.key, side: c.side?.[0], color: c.color }])),
   scenes: list.map((s) => ({
     id: s.id, order: s.order, title: s.title, layer: s.layer?.[0],

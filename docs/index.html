@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>校了まで、あと一晩</title>
+<title>校正ノベル</title>
 <meta name="description" content="朝7時に校了する小説のゲラに、赤字を入れる校正ノベル。台本はmicroCMSで書いています。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,7 +152,7 @@ html,body{margin:0;height:100%;background:#0f1018;overflow:hidden}
     <div class="sprites" id="titleSprites"></div>
     <div class="copy">
       <div class="clockbig">PM 11:00 ／ 校了まで、あと8時間</div>
-      <h1>校了まで、<br><span>あと一晩</span></h1>
+      <h1>校正<br><span>ノベル</span></h1>
       <p class="sub" id="synopsis">朝7時に校了する小説のゲラが、新人の校正係に回ってきた。読み進めると、原稿の中の活字たちが話しかけてくる。</p>
     </div>
     <div class="menu">
@@ -174,7 +174,7 @@ html,body{margin:0;height:100%;background:#0f1018;overflow:hidden}
   <section class="end" id="end" hidden>
     <div class="colophon">
       <div class="rank"><div class="seal" id="seal"></div><small id="rankText"></small></div>
-      <h2 id="endTitle">校了まで、あと一晩</h2>
+      <h2 id="endTitle">校正ノベル</h2>
       <div class="meta" id="colophon"></div>
       <h3>正誤表</h3>
       <div id="errata"></div>
@@ -210,7 +210,7 @@ const Q = new URLSearchParams(location.search);
 const SERVICE = 'kouryo-hitoban';
 function shape(work, chars, scenes, drafts) {
   return {
-    drafts, work: { title: work.title || '校了まで、あと一晩', synopsis: work.synopsis || '', colophon: work.colophon || '' },
+    drafts, work: { title: work.title || '校正ノベル', synopsis: work.synopsis || '', colophon: work.colophon || '' },
     characters: Object.fromEntries(chars.map((c) => [c.id, { name: c.name, key: c.key, side: c.side?.[0], color: c.color }])),
     scenes: scenes.map((s) => ({ id: s.id, order: s.order, title: s.title, layer: s.layer?.[0],
       background: s.background ? { url: s.background.url } : null,
