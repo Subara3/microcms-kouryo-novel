@@ -24,6 +24,13 @@ for c in CHARACTERS:
     body = {k: v for k, v in c.items() if k != 'id'}
     body['side'] = [body['side']]
     print('登場人物', c['id'], send('PUT', f"/characters/{c['id']}", body))
-print('作品', send('PUT', '/work', WORK))
-for s in SCENES:
-    print('場面', s['order'], s['title'], send('POST', '/scenes?status=draft', s))
+print('作品', send('PATCH', '/work', WORK))   # オブジェクト形式は PATCH
+# 二度流しても重ならないように、場面が1件でもあれば入れない
+req = urllib.request.Request(BASE + '/scenes?limit=1&fields=id', headers={'X-MICROCMS-API-KEY': KEY})
+with urllib.request.urlopen(req) as res:
+    already = json.load(res)['totalCount']
+if already:
+    print(f'場面はもう {already} 件あるので、入れません')
+else:
+    for s in SCENES:
+        print('場面', s['order'], s['title'], send('POST', '/scenes?status=draft', s))
