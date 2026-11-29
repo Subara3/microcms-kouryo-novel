@@ -1,0 +1,37 @@
+# microCMS で公開すると Webhook（repository_dispatch: microcms）で動き、公開中の場面だけで docs/data/story.json を作り直して GitHub Pages に出す
+name: build-and-deploy
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [microcms]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: 台本を microCMS から取る（公開中の場面だけ）
+        run: node scripts/build.mjs
+        env:
+          MICROCMS_SERVICE_DOMAIN: kouryo-hitoban
+          MICROCMS_API_KEY: ${{ secrets.MICROCMS_READ_KEY }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v4

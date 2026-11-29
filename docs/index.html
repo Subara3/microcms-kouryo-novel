@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校了まで、あと一晩</title>
+<meta name="description" content="朝7時に校了する小説のゲラに、赤字を入れる校正ノベル。台本はmicroCMSで書いています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#1c1d2b; --night2:#272838; --lamp:#ffe3a3; --paper:#f7f1e3; --paper2:#efe6d2; --rule:#d9ccb0;
+  --ink:#2b2622; --ink2:#6a5f55; --red:#c8382a; --red2:#e0574a; --gold:#d6a84a;
+  --mincho:'Shippori Mincho B1',serif; --hand:'Klee One',cursive; --ui:'Zen Kaku Gothic New',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0f1018;overflow:hidden}
+[hidden]{display:none!important}
+.frame{position:fixed;inset:0;display:grid;place-items:center}
+.board{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;overflow:hidden;font-family:var(--mincho);color:var(--ink);user-select:none}
+
+/* ---------- 背景 ---------- */
+.bg{position:absolute;inset:0;transition:opacity .5s ease-out}
+.bg-office{background:
+  radial-gradient(ellipse 520px 380px at 300px 210px, rgba(255,227,163,.28), transparent 70%),
+  linear-gradient(180deg,#232436 0%,#1c1d2b 60%,#3a2a1f 60%,#2f2119 100%)}
+.bg-office::before{content:"";position:absolute;left:180px;top:60px;width:240px;height:150px;border-radius:0 0 120px 120px;
+  background:linear-gradient(180deg,#3b3d52,#2b2c3d);box-shadow:0 30px 120px 40px rgba(255,227,163,.18)}
+.bg-office::after{content:"";position:absolute;left:286px;top:0;width:28px;height:64px;background:#3b3d52}
+.window{position:absolute;right:120px;top:70px;width:300px;height:230px;border:10px solid #2d2f42;background:linear-gradient(180deg,#101326,#1d2340);overflow:hidden}
+.window i{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.7}
+.window.dawn{background:linear-gradient(180deg,#f6c58f,#f4dfc0 60%,#e8eef5)}
+.desk-gera{position:absolute;left:470px;top:455px;width:560px;height:180px;background:var(--paper);transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.45);
+  background-image:repeating-linear-gradient(90deg,transparent 0 26px,var(--rule) 26px 27px)}
+.desk-gera::after{content:"";position:absolute;right:30px;top:-14px;width:46px;height:60px;background:#ffd84d;transform:rotate(6deg);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.bg-page{background:var(--paper)}
+.bg-page::before{content:"";position:absolute;inset:54px 70px 54px 70px;border:1.5px solid var(--rule);
+  background-image:repeating-linear-gradient(90deg,transparent 0 37px,rgba(217,204,176,.55) 37px 38px)}
+.page-head{position:absolute;right:90px;top:20px;font-size:15px;color:var(--ink2);letter-spacing:.2em}
+.page-num{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:14px;color:var(--ink2)}
+.bg-img{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.35}
+
+/* ---------- 立ち絵 ---------- */
+.stage{position:absolute;left:0;right:0;bottom:190px;height:420px}
+.sprite{position:absolute;bottom:0;width:300px;height:390px;transition:transform .35s ease-out, opacity .35s ease-out, left .35s ease-out;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.sprite svg{width:100%;height:100%}
+.sprite.dim{opacity:.55;transform:scale(.94)}
+.sprite.talk{animation:hop .35s ease-out}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-14px)}100%{transform:translateY(0)}}
+
+/* ---------- 台詞の箱 ---------- */
+.box{position:absolute;left:90px;right:90px;bottom:28px;height:176px;background:rgba(255,252,244,.97);border:2px solid #3a332c;border-radius:6px;
+  box-shadow:6px 6px 0 rgba(0,0,0,.25);padding:30px 38px 20px;cursor:pointer}
+.layer-page .box{background:#fffdf7;border-color:#8a7d6b;box-shadow:6px 6px 0 rgba(138,125,107,.25)}
+.name{position:absolute;left:26px;top:-22px;padding:5px 18px 6px;font-family:var(--ui);font-weight:700;font-size:18px;color:#fff;border-radius:3px;background:#555;letter-spacing:.06em}
+.text{font-size:27px;line-height:1.75;font-weight:500;letter-spacing:.02em;min-height:94px}
+.narr .text{color:var(--ink2);font-size:25px}
+.next{position:absolute;right:22px;bottom:14px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--ink);animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.ch{position:relative;display:inline-block;border-radius:3px;transition:background .15s}
+.redpen-on .ch{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M4 24 L8 14 L20 2 L26 8 L14 20 Z' fill='%23c8382a'/%3E%3Cpath d='M4 24 L8 14 L14 20 Z' fill='%23e8d6b8'/%3E%3C/svg%3E") 3 25, pointer}
+.redpen-on .ch:hover{background:rgba(200,56,42,.12)}
+.circled{position:relative;display:inline-block}
+.circled::before{content:"";position:absolute;left:-7px;right:-7px;top:-2px;bottom:-2px;border:2.5px solid var(--red);border-radius:50% 46% 52% 44%/60% 54% 50% 48%;transform:rotate(-3deg);animation:draw .35s ease-out}
+@keyframes draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.circled .fix{position:absolute;left:50%;top:-34px;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;font-family:var(--hand);font-size:22px;color:var(--red);font-weight:600}
+.circled .fix::after{content:"";position:absolute;left:50%;top:26px;width:2px;height:10px;background:var(--red)}
+.missmark{position:absolute;font-family:var(--hand);color:var(--red);font-size:20px;pointer-events:none;animation:fade 1s ease-out forwards}
+@keyframes fade{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-18px)}}
+
+/* 赤字を入れる台詞の案内 */
+.task{position:absolute;left:90px;right:90px;bottom:214px;display:flex;align-items:center;gap:12px;font-family:var(--ui);font-size:16px}
+.task .tag{background:var(--red);color:#fff;font-weight:700;padding:5px 12px;border-radius:3px;letter-spacing:.06em}
+.task .hint{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.layer-page .task .hint{color:var(--ink);text-shadow:none}
+.task button{margin-left:auto}
+.btn{font-family:var(--ui);font-weight:700;font-size:15px;border:2px solid #3a332c;background:#fff;color:var(--ink);padding:8px 16px;border-radius:4px;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.2);transition:transform .15s ease-out}
+.btn:hover{transform:translate(-1px,-1px)}
+.btn.red{background:var(--red);border-color:#7d1f16;color:#fff}
+
+/* 赤字の札（理由） */
+.note{position:absolute;top:90px;width:330px;background:#fffef8;border:1.5px solid var(--red);padding:16px 18px 14px;font-family:var(--ui);font-size:15px;line-height:1.7;color:var(--ink);transform:rotate(1.2deg);box-shadow:4px 6px 16px rgba(0,0,0,.25);animation:pop .3s ease-out}
+.note b{display:block;font-family:var(--hand);color:var(--red);font-size:24px;margin-bottom:4px}
+.note .k{display:inline-block;font-size:12px;color:#fff;background:var(--red);padding:1px 8px;border-radius:2px;margin-bottom:6px}
+@keyframes pop{from{opacity:0;transform:rotate(1.2deg) translateY(10px)}to{opacity:1}}
+
+/* 上の帯 */
+.hud{position:absolute;left:0;right:0;top:0;height:54px;display:flex;align-items:center;gap:16px;padding:0 22px;font-family:var(--ui);font-size:15px;color:#fff;pointer-events:none}
+.layer-page .hud{color:var(--ink2)}
+.hud .title{font-family:var(--mincho);font-weight:700;letter-spacing:.1em}
+.clock{margin-left:auto;font-family:var(--mincho);font-size:26px;font-weight:800;letter-spacing:.04em}
+.count{display:flex;gap:4px;align-items:center}
+.count i{width:14px;height:14px;border:2px solid currentColor;border-radius:50%;opacity:.6}
+.count i.hit{background:var(--red);border-color:var(--red);opacity:1}
+.count i.miss{border-style:dashed;opacity:.9}
+
+/* 場面の幕 */
+.curtain{position:absolute;inset:0;display:grid;place-items:center;background:#11121b;color:#fff;font-size:40px;font-weight:700;letter-spacing:.2em;transition:opacity .5s ease-out;pointer-events:none}
+.curtain small{display:block;text-align:center;font-family:var(--ui);font-size:16px;letter-spacing:.3em;color:var(--lamp);margin-bottom:14px}
+
+/* タイトル */
+.title-screen{position:absolute;inset:0;background:var(--night);overflow:hidden}
+.title-screen .gera{position:absolute;left:560px;top:-30px;width:640px;height:800px;background:var(--paper);transform:rotate(4deg);box-shadow:0 30px 80px rgba(0,0,0,.6);
+  background-image:repeating-linear-gradient(90deg,transparent 0 39px,var(--rule) 39px 40px)}
+.title-screen .gera .vt{position:absolute;right:70px;top:90px;writing-mode:vertical-rl;font-size:30px;line-height:2.2;color:var(--ink);font-weight:500}
+.title-screen .gera .vt .ng{position:relative}
+.title-screen .gera .vt .ng::before{content:"";position:absolute;inset:-6px -4px;border:2.5px solid var(--red);border-radius:50%}
+.title-screen .gera .vt .ng::after{content:"確率";position:absolute;left:-46px;top:0;font-family:var(--hand);color:var(--red);font-size:24px}
+.title-screen .gera .stamp{position:absolute;left:80px;top:110px;width:150px;height:150px;border:5px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-weight:800;font-size:40px;transform:rotate(-14deg);opacity:.85}
+.title-screen .sprites{position:absolute;left:600px;bottom:-10px;display:flex;gap:-20px}
+.title-screen .sprites div{width:170px;height:221px;margin-right:-30px}
+.title-screen .sprites div:nth-child(2){transform:translateY(-10px)}
+.title-screen .copy{position:absolute;left:90px;top:120px;color:#fff}
+.title-screen h1{margin:0;font-size:78px;line-height:1.15;font-weight:800;letter-spacing:.04em}
+.title-screen h1 span{color:var(--lamp)}
+.title-screen .sub{margin-top:24px;font-family:var(--ui);font-size:17px;line-height:1.9;color:#d8d4cc;max-width:420px}
+.title-screen .clockbig{font-size:22px;color:var(--lamp);font-weight:700;letter-spacing:.2em;margin-bottom:20px}
+.title-screen .menu{position:absolute;left:90px;bottom:110px;display:flex;gap:14px}
+.title-screen .menu .btn{font-size:18px;padding:12px 26px}
+.title-screen .credit{position:absolute;left:90px;bottom:48px;font-family:var(--ui);font-size:13px;color:#9a97a6}
+.title-screen .credit b{color:#d8d4cc}
+
+/* 奥付け */
+.end{position:absolute;inset:0;background:#2a2b3a;display:grid;place-items:center}
+.colophon{width:820px;min-height:560px;background:var(--paper);padding:46px 58px;box-shadow:0 30px 80px rgba(0,0,0,.5);position:relative}
+.colophon h2{margin:0 0 6px;font-size:36px;font-weight:800;letter-spacing:.08em}
+.colophon .meta{font-family:var(--ui);font-size:14px;color:var(--ink2);white-space:pre-line;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);padding:10px 0;margin:14px 0 22px}
+.colophon h3{margin:0 0 10px;font-size:18px;font-family:var(--ui)}
+.errata{width:100%;border-collapse:collapse;font-size:16px}
+.errata th,.errata td{border:1px solid var(--rule);padding:7px 10px;text-align:left;vertical-align:top}
+.errata th{background:var(--paper2);font-family:var(--ui);font-size:13px}
+.errata td:nth-child(1){width:130px}.errata td:nth-child(2),.errata td:nth-child(3){width:110px;white-space:nowrap}
+.errata td.ng{color:var(--red);font-weight:700}
+.colophon .none{font-family:var(--hand);color:var(--red);font-size:24px;padding:10px 0}
+.rank{position:absolute;right:46px;top:36px;text-align:center;font-family:var(--ui)}
+.rank .seal{width:118px;height:118px;border:4px solid var(--red);border-radius:50%;display:grid;place-items:center;color:var(--red);font-family:var(--mincho);font-weight:800;font-size:26px;line-height:1.1;transform:rotate(-10deg);animation:stampin .45s ease-out}
+@keyframes stampin{0%{transform:scale(2.2) rotate(-10deg);opacity:0}70%{transform:scale(.95) rotate(-10deg);opacity:1}100%{transform:scale(1) rotate(-10deg)}}
+.rank small{display:block;margin-top:8px;font-size:13px;color:var(--ink2)}
+.colophon .menu{margin-top:24px;display:flex;gap:12px}
+.draftbadge{position:absolute;right:16px;bottom:10px;font-family:var(--ui);font-size:12px;color:#fff;background:var(--red);padding:3px 10px;border-radius:3px}
+</style>
+</head>
+<body>
+<div class="frame"><div class="board" id="board">
+
+  <section class="title-screen" id="title">
+    <div class="gera">
+      <div class="vt">夜は目が疲れるから、<br>誤字を見落とす<span class="ng">確立</span>が上がるの。<br>だから声に出して読むといいよ。</div>
+      <div class="stamp">校了</div>
+    </div>
+    <div class="sprites" id="titleSprites"></div>
+    <div class="copy">
+      <div class="clockbig">PM 11:00 ／ 校了まで、あと8時間</div>
+      <h1>校了まで、<br><span>あと一晩</span></h1>
+      <p class="sub" id="synopsis">朝7時に校了する小説のゲラが、新人の校正係に回ってきた。読み進めると、原稿の中の活字たちが話しかけてくる。</p>
+    </div>
+    <div class="menu">
+      <button class="btn red" id="start">ゲラを読む</button>
+    </div>
+    <div class="credit">台本・登場人物・赤字の問題は <b>microCMS</b> で書いています ／ 赤字を入れるには、気になる言葉を押します</div>
+  </section>
+
+  <section id="play" hidden>
+    <div class="bg" id="bg"></div>
+    <div class="stage" id="stage"></div>
+    <div class="hud"><span class="title" id="sceneTitle"></span><span class="count" id="count"></span><span class="clock" id="clock">23:00</span></div>
+    <div class="task" id="task" hidden><span class="tag">赤字</span><span class="hint">この台詞に、直す所が1つあります。気になる言葉を押してください。</span><button class="btn" id="skip">見つからない（このまま進む）</button></div>
+    <div class="note" id="note" hidden></div>
+    <div class="box" id="box"><div class="name" id="name" hidden></div><div class="text" id="text"></div><div class="next" id="next"></div></div>
+    <div class="curtain" id="curtain" style="opacity:0"></div>
+  </section>
+
+  <section class="end" id="end" hidden>
+    <div class="colophon">
+      <div class="rank"><div class="seal" id="seal"></div><small id="rankText"></small></div>
+      <h2 id="endTitle">校了まで、あと一晩</h2>
+      <div class="meta" id="colophon"></div>
+      <h3>正誤表</h3>
+      <div id="errata"></div>
+      <div class="menu"><button class="btn red" id="again">もう一度、読む</button></div>
+    </div>
+  </section>
+
+  <div class="draftbadge" id="draftbadge" hidden>下書きを表示しています</div>
+</div></div>
+
+<script src="chara.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const CLOCKS = ['23:00', '0:30', '1:40', '2:10', '3:50', '5:20', '6:58', '7:00'];
+const POS = { akeno: 230, fusen: 750, mincho: 250, gothic: 730 };
+
+let STORY = null, S = null;
+
+function fitBoard() {
+  const b = $('board'), k = Math.min(innerWidth / 1280, innerHeight / 720);
+  b.style.transform = `translate(${(innerWidth - 1280 * k) / 2}px, ${(innerHeight - 720 * k) / 2}px) scale(${k})`;
+}
+addEventListener('resize', fitBoard); fitBoard();
+
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nl = (s) => esc(s).replace(/\n/g, '<br>');
+
+// ---------- 読み込み ----------
+// 本番は docs/data/story.json（GitHub Actions が公開中の場面だけで作る）。
+// microCMS の「画面プレビュー」からは ?preview=1&id={CONTENT_ID}&draftKey={DRAFT_KEY} で開かれ、
+// 書き手がこのタブに入れた読み取り用のキーで、その場面の下書きを読んで、そこから遊ぶ
+const Q = new URLSearchParams(location.search);
+const SERVICE = 'kouryo-hitoban';
+function shape(work, chars, scenes, drafts) {
+  return {
+    drafts, work: { title: work.title || '校了まで、あと一晩', synopsis: work.synopsis || '', colophon: work.colophon || '' },
+    characters: Object.fromEntries(chars.map((c) => [c.id, { name: c.name, key: c.key, side: c.side?.[0], color: c.color }])),
+    scenes: scenes.map((s) => ({ id: s.id, order: s.order, title: s.title, layer: s.layer?.[0],
+      background: s.background ? { url: s.background.url } : null,
+      lines: (s.lines || []).map((l) => l.fieldId === 'narration' ? { type: 'narration', text: l.text }
+        : Object.assign({ type: l.fieldId, text: l.text, speaker: l.speaker?.id, face: l.face?.[0] || 'ふつう' },
+          l.fieldId === 'redpen' ? { wrong: l.wrong, right: l.right, kind: l.kind?.[0], reason: l.reason, hit: l.hit, miss: l.miss } : {})) })),
+  };
+}
+function askKey() {
+  return new Promise((done) => {
+    const d = document.createElement('div');
+    d.style.cssText = 'position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgba(15,16,24,.85);font-family:var(--ui)';
+    d.innerHTML = `<form style="background:var(--paper);padding:28px 32px;width:560px;border-radius:6px"><b style="font-size:18px">下書きのプレビュー</b>
+      <p style="font-size:14px;line-height:1.7;color:var(--ink2)">microCMS の読み取り用APIキー（GET）を入れてください。このタブの中にだけ置き、microCMS にだけ送ります。</p>
+      <input type="password" style="width:100%;font-size:16px;padding:8px" autofocus><button class="btn red" style="margin-top:12px">プレビューする</button></form>`;
+    document.getElementById('board').appendChild(d);
+    d.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); const v = d.querySelector('input').value.trim(); d.remove(); done(v); });
+  });
+}
+async function loadPreview() {
+  let key = ''; try { key = sessionStorage.getItem('mc-preview-key') || ''; } catch {}
+  if (!key) {
+    key = await askKey();
+    try { sessionStorage.setItem('mc-preview-key', key); } catch {}
+  }
+  const get = async (p) => { const r = await fetch(`https://${SERVICE}.microcms.io/api/v1/${p}`, { headers: { 'X-MICROCMS-API-KEY': key } }); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
+  const [work, chars, one] = await Promise.all([get('work').catch(() => ({})), get('characters?limit=100'), get(`scenes/${Q.get('id')}?draftKey=${encodeURIComponent(Q.get('draftKey') || '')}&depth=1`)]);
+  return shape(work, chars.contents, [one], true);
+}
+
+async function load() {
+  if (Q.get('preview')) return loadPreview();
+  const r = await fetch('data/story.json', { cache: 'no-store' });
+  return r.json();
+}
+
+// ---------- 進行 ----------
+function newGame() {
+  const total = STORY.scenes.reduce((n, s) => n + s.lines.filter((l) => l.type === 'redpen').length, 0);
+  S = { si: 0, li: -1, total, results: [], busy: false, waiting: false };
+}
+function scene() { return STORY.scenes[S.si]; }
+function line() { return scene().lines[S.li]; }
+
+async function enterScene() {
+  const sc = scene(), page = sc.layer === '原稿の中';
+  const cur = $('curtain');
+  cur.innerHTML = `<div><small>${esc(CLOCKS[Math.min(S.si, CLOCKS.length - 1)])}</small>${esc(sc.title)}</div>`;
+  cur.style.opacity = 1; S.busy = true;
+  await wait(900);
+  $('play').className = page ? 'layer-page' : 'layer-office';
+  $('bg').className = 'bg ' + (page ? 'bg-page' : 'bg-office');
+  $('bg').innerHTML = page
+    ? `<div class="page-head">活版所の月曜日</div><div class="page-num">— ${sc.order} —</div>`
+    : `<div class="window ${S.si >= STORY.scenes.length - 1 ? 'dawn' : ''}">${stars()}</div><div class="desk-gera"></div>`;
+  if (sc.background) $('bg').insertAdjacentHTML('afterbegin', `<div class="bg-img" style="background-image:url('${sc.background.url}?w=1280&fm=webp&q=70${page ? '' : '&blur=40'}')"></div>`);
+  $('stage').innerHTML = '';
+  $('sceneTitle').textContent = sc.title;
+  $('clock').textContent = CLOCKS[Math.min(S.si, CLOCKS.length - 1)];
+  drawCount();
+  cur.style.opacity = 0; S.busy = false;
+  S.li = -1; advance();
+}
+function stars() { let s = ''; for (let i = 0; i < 26; i++) s += `<i style="left:${(i * 53) % 290}px;top:${(i * 37) % 220}px"></i>`; return s; }
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function drawCount() {
+  let s = '';
+  for (let i = 0; i < S.total; i++) { const r = S.results[i]; s += `<i class="${r ? (r.hit ? 'hit' : 'miss') : ''}"></i>`; }
+  $('count').innerHTML = `赤字 ${s}`;
+}
+
+function show(l) {
+  const box = $('box');
+  box.classList.toggle('narr', l.type === 'narration');
+  $('note').hidden = true;
+  if (l.type === 'narration') { $('name').hidden = true; $('stage').querySelectorAll('.sprite').forEach((e) => e.classList.add('dim')); }
+  else {
+    const c = STORY.characters[l.speaker] || { name: l.speaker, key: l.speaker, color: '#555' };
+    $('name').hidden = false; $('name').textContent = c.name; $('name').style.background = c.color || '#555';
+    putSprite(l.speaker, c.key, l.face);
+  }
+  const red = l.type === 'redpen';
+  box.classList.toggle('redpen-on', red);
+  $('task').hidden = !red; $('next').hidden = red;
+  S.waiting = red;
+  if (red) $('text').innerHTML = [...l.text].map((ch, i) => `<span class="ch" data-i="${i}">${esc(ch)}</span>`).join('');
+  else $('text').innerHTML = nl(l.text);
+}
+
+function putSprite(id, key, f) {
+  const st = $('stage');
+  st.querySelectorAll('.sprite').forEach((e) => e.classList.add('dim'));
+  let el = st.querySelector(`[data-id="${id}"]`);
+  if (!el) {
+    el = document.createElement('div'); el.className = 'sprite'; el.dataset.id = id;
+    el.style.left = (POS[key] ?? 500) + 'px'; st.appendChild(el);
+  }
+  el.innerHTML = chara(key, f);
+  el.classList.remove('dim'); el.classList.remove('talk'); void el.offsetWidth; el.classList.add('talk');
+}
+
+function advance() {
+  if (S.busy || S.waiting) return;
+  S.li++;
+  if (S.li >= scene().lines.length) {
+    S.si++;
+    if (S.si >= STORY.scenes.length) return finish();
+    return enterScene();
+  }
+  show(line());
+}
+
+// ---------- 赤字 ----------
+function onPick(i) {
+  const l = line(); if (!S.waiting || l.type !== 'redpen') return;
+  const at = l.text.indexOf(l.wrong);
+  if (at >= 0 && i >= at && i < at + l.wrong.length) return resolve(true);
+  // 違う所：小さく「？」を出して、外れたときの台詞
+  const span = $('text').querySelector(`[data-i="${i}"]`);
+  if (span) { const m = document.createElement('span'); m.className = 'missmark'; m.textContent = '？'; m.style.left = '0'; m.style.top = '-26px'; span.appendChild(m); }
+  S.missTries = (S.missTries || 0) + 1;
+  if (l.miss) say(l, l.miss, '困る');
+}
+function placeNote(l) {
+  const c = STORY.characters[l.speaker], x = POS[c?.key] ?? 500, n = $('note');
+  if (x > 600) { n.style.left = '110px'; n.style.right = 'auto'; } else { n.style.right = '110px'; n.style.left = 'auto'; }
+}
+function say(l, txt, f) {
+  const c = STORY.characters[l.speaker]; if (!c) return;
+  putSprite(l.speaker, c.key, f);
+  placeNote(l); const n = $('note'); n.hidden = false; n.innerHTML = `<span class="k">${esc(c.name)}</span><div>${nl(txt)}</div>`;
+}
+function resolve(hit) {
+  const l = line();
+  S.waiting = false; $('task').hidden = true;
+  placeNote(l);
+  S.results.push({ hit, l, scene: scene().title });
+  drawCount();
+  const at = l.text.indexOf(l.wrong);
+  if (hit) {
+    const before = esc(l.text.slice(0, at)), after = esc(l.text.slice(at + l.wrong.length));
+    $('text').innerHTML = `${before}<span class="circled">${esc(l.wrong)}<span class="fix">${esc(l.right)}</span></span>${after}`;
+    const c = STORY.characters[l.speaker];
+    if (c) putSprite(l.speaker, c.key, '笑う');
+    $('note').hidden = false;
+    $('note').innerHTML = `<span class="k">${esc(l.kind)}</span><b>${esc(l.wrong)} → ${esc(l.right)}</b>${nl(l.reason)}${l.hit ? `<div style="margin-top:8px;color:var(--ink2)">${esc(c?.name || '')}「${nl(l.hit)}」</div>` : ''}`;
+  } else {
+    $('note').hidden = false;
+    $('note').innerHTML = `<span class="k">見落とし</span><div>この台詞は、このまま印刷されます。正誤表に載ります。</div>`;
+  }
+  $('next').hidden = false; S.missTries = 0;
+}
+
+// ---------- 奥付け ----------
+function finish() {
+  $('play').hidden = true; $('end').hidden = false;
+  const hits = S.results.filter((r) => r.hit).length, n = S.total;
+  const rank = hits === n ? ['名校正', '見落としなし'] : hits >= n - 1 ? ['校了', `見落とし ${n - hits}`] : hits >= n / 2 ? ['再校', `見落とし ${n - hits}`] : ['三校', `見落とし ${n - hits}`];
+  $('seal').innerHTML = rank[0].length > 2 ? rank[0].slice(0, 1) + '<br>' + rank[0].slice(1) : rank[0];
+  $('rankText').textContent = `赤字 ${hits} / ${n} ・ ${rank[1]}`;
+  $('endTitle').textContent = STORY.work.title;
+  $('colophon').textContent = STORY.work.colophon || `${STORY.work.title}\n初版　朝7時に校了\n校正　あなた`;
+  const miss = S.results.filter((r) => !r.hit);
+  $('errata').innerHTML = miss.length
+    ? `<table class="errata"><tr><th>場面</th><th>誤</th><th>正</th><th>理由</th></tr>${miss.map((r) => `<tr><td>${esc(r.scene)}</td><td class="ng">${esc(r.l.wrong)}</td><td>${esc(r.l.right)}</td><td>${esc(r.l.reason)}</td></tr>`).join('')}</table>`
+    : `<div class="none">正誤表はありません。きれいなゲラでした。</div>`;
+}
+
+// ---------- 操作 ----------
+$('box').addEventListener('click', (e) => {
+  const ch = e.target.closest('.ch');
+  if (ch && S.waiting) return onPick(Number(ch.dataset.i));
+  advance();
+});
+$('skip').addEventListener('click', (e) => { e.stopPropagation(); resolve(false); });
+addEventListener('keydown', (e) => { if (!$('play').hidden && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); advance(); } });
+$('start').addEventListener('click', () => { $('title').hidden = true; $('play').hidden = false; newGame(); enterScene(); });
+$('again').addEventListener('click', () => { $('end').hidden = true; $('play').hidden = false; newGame(); enterScene(); });
+
+(async () => {
+  $('titleSprites').innerHTML = ['mincho', 'akeno', 'fusen', 'gothic'].map((k, i) => `<div>${chara(k, i === 1 ? 'ふつう' : '笑う')}</div>`).join('');
+  STORY = await load();
+  if (STORY.work?.synopsis) $('synopsis').textContent = STORY.work.synopsis;
+  if (STORY.drafts) $('draftbadge').hidden = false;
+  if (!STORY.scenes?.length) { $('start').disabled = true; $('start').textContent = 'まだ公開された場面がありません'; }
+  window.GAME = { get S() { return S; }, STORY, advance, onPick, resolve };
+})();
+</script>
+</body>
+</html>

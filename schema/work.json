@@ -1,0 +1,28 @@
+{
+ "name": "作品",
+ "endpoint": "work",
+ "type": "object",
+ "apiFields": [
+  {
+   "fieldId": "title",
+   "name": "題",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "fieldId": "synopsis",
+   "name": "あらすじ",
+   "kind": "textArea"
+  },
+  {
+   "fieldId": "colophon",
+   "name": "奥付けの文",
+   "kind": "textArea"
+  },
+  {
+   "fieldId": "deadline",
+   "name": "作中の締切",
+   "kind": "date"
+  }
+ ]
+}

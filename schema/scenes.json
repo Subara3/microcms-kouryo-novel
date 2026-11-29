@@ -1,0 +1,251 @@
+{
+ "name": "場面",
+ "endpoint": "scenes",
+ "type": "list",
+ "customFields": [
+  {
+   "fieldId": "line",
+   "name": "台詞",
+   "fields": [
+    {
+     "fieldId": "speaker",
+     "name": "話し手",
+     "kind": "relation",
+     "referencedApiEndpoint": "characters",
+     "listViewFieldId": "name",
+     "required": true
+    },
+    {
+     "fieldId": "face",
+     "name": "表情",
+     "kind": "select",
+     "required": false,
+     "multipleSelect": false,
+     "selectItems": [
+      {
+       "id": "face000000",
+       "value": "ふつう"
+      },
+      {
+       "id": "face000001",
+       "value": "笑う"
+      },
+      {
+       "id": "face000002",
+       "value": "困る"
+      },
+      {
+       "id": "face000003",
+       "value": "怒る"
+      },
+      {
+       "id": "face000004",
+       "value": "驚く"
+      }
+     ]
+    },
+    {
+     "fieldId": "text",
+     "name": "本文",
+     "kind": "textArea",
+     "required": true
+    }
+   ],
+   "fieldOrderByColumn": [
+    [
+     "speaker",
+     "face"
+    ],
+    [
+     "text"
+    ]
+   ]
+  },
+  {
+   "fieldId": "narration",
+   "name": "地の文",
+   "fields": [
+    {
+     "fieldId": "text",
+     "name": "本文",
+     "kind": "textArea",
+     "required": true
+    }
+   ],
+   "fieldOrderByColumn": [
+    [
+     "text"
+    ]
+   ]
+  },
+  {
+   "fieldId": "redpen",
+   "name": "赤字の問題",
+   "fields": [
+    {
+     "fieldId": "speaker",
+     "name": "話し手",
+     "kind": "relation",
+     "referencedApiEndpoint": "characters",
+     "listViewFieldId": "name",
+     "required": true
+    },
+    {
+     "fieldId": "face",
+     "name": "表情",
+     "kind": "select",
+     "required": false,
+     "multipleSelect": false,
+     "selectItems": [
+      {
+       "id": "face000000",
+       "value": "ふつう"
+      },
+      {
+       "id": "face000001",
+       "value": "笑う"
+      },
+      {
+       "id": "face000002",
+       "value": "困る"
+      },
+      {
+       "id": "face000003",
+       "value": "怒る"
+      },
+      {
+       "id": "face000004",
+       "value": "驚く"
+      }
+     ]
+    },
+    {
+     "fieldId": "text",
+     "name": "本文（誤りを含む）",
+     "kind": "textArea",
+     "required": true
+    },
+    {
+     "fieldId": "wrong",
+     "name": "誤りの語",
+     "kind": "text",
+     "required": true,
+     "description": "本文の中にそのまま出てくる語"
+    },
+    {
+     "fieldId": "right",
+     "name": "正しい形",
+     "kind": "text",
+     "required": true
+    },
+    {
+     "fieldId": "kind",
+     "name": "種類",
+     "kind": "select",
+     "required": true,
+     "multipleSelect": false,
+     "selectItems": [
+      {
+       "id": "kind000000",
+       "value": "誤字"
+      },
+      {
+       "id": "kind000001",
+       "value": "表記ゆれ"
+      },
+      {
+       "id": "kind000002",
+       "value": "送り仮名"
+      },
+      {
+       "id": "kind000003",
+       "value": "事実の食い違い"
+      },
+      {
+       "id": "kind000004",
+       "value": "言葉の誤用"
+      }
+     ]
+    },
+    {
+     "fieldId": "reason",
+     "name": "理由",
+     "kind": "textArea",
+     "required": true
+    },
+    {
+     "fieldId": "hit",
+     "name": "直したあとの台詞",
+     "kind": "textArea"
+    },
+    {
+     "fieldId": "miss",
+     "name": "違う所を指したときの台詞",
+     "kind": "textArea"
+    }
+   ],
+   "fieldOrderByColumn": [
+    [
+     "speaker",
+     "face",
+     "text",
+     "wrong",
+     "right",
+     "kind"
+    ],
+    [
+     "reason",
+     "hit",
+     "miss"
+    ]
+   ]
+  }
+ ],
+ "apiFields": [
+  {
+   "fieldId": "order",
+   "name": "順番",
+   "kind": "number",
+   "required": true
+  },
+  {
+   "fieldId": "title",
+   "name": "場面の題",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "fieldId": "layer",
+   "name": "どちら側",
+   "kind": "select",
+   "required": true,
+   "multipleSelect": false,
+   "selectItems": [
+    {
+     "id": "laye000000",
+     "value": "編集部"
+    },
+    {
+     "id": "laye000001",
+     "value": "原稿の中"
+    }
+   ]
+  },
+  {
+   "fieldId": "background",
+   "name": "背景",
+   "kind": "media"
+  },
+  {
+   "fieldId": "lines",
+   "name": "台詞の並び",
+   "kind": "repeater",
+   "customFieldIds": [
+    "line",
+    "narration",
+    "redpen"
+   ],
+   "required": true
+  }
+ ]
+}

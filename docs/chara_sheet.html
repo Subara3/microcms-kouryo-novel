@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>立ち絵の一覧</title>
+<style>body{margin:0;padding:16px;background:#f4efe6;font-family:sans-serif}.row{display:flex;gap:8px;align-items:end;margin-bottom:12px}.c{width:140px;text-align:center;font-size:12px}.c svg{width:140px;height:182px;display:block}</style>
+<div id="out"></div>
+<script src="chara.js"></script>
+<script>
+document.getElementById('out').innerHTML = ['akeno','fusen','mincho','gothic'].map(k =>
+  `<div class="row">${CHARA_FACES.map(f => `<div class="c">${chara(k,f)}${k} ${f}</div>`).join('')}</div>`).join('');
+</script>

@@ -1,0 +1,48 @@
+{
+ "name": "登場人物",
+ "endpoint": "characters",
+ "type": "list",
+ "apiFields": [
+  {
+   "fieldId": "name",
+   "name": "名前",
+   "kind": "text",
+   "required": true
+  },
+  {
+   "fieldId": "key",
+   "name": "絵のキー（英字）",
+   "kind": "text",
+   "required": true,
+   "description": "立ち絵のSVGを選ぶ名前。akeno / fusen / mincho / gothic"
+  },
+  {
+   "fieldId": "side",
+   "name": "どちら側",
+   "kind": "select",
+   "required": true,
+   "multipleSelect": false,
+   "selectItems": [
+    {
+     "id": "side000000",
+     "value": "編集部"
+    },
+    {
+     "id": "side000001",
+     "value": "原稿の中"
+    }
+   ]
+  },
+  {
+   "fieldId": "color",
+   "name": "名札の色",
+   "kind": "text",
+   "description": "例：#c8382a"
+  },
+  {
+   "fieldId": "profile",
+   "name": "紹介",
+   "kind": "textArea"
+  }
+ ]
+}
